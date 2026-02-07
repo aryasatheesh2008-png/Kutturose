@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Special Letter</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ffc0cb, #ffe4e1);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card {
+    width: 280px;
+    height: 600px;
+    background-color: #ff91a4;
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow-y: auto; /* allow scroll if letter is long */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 1;
+  }
+
+  h1 {
+    font-weight: bold;
+    font-size: 2em;
+    color: #d1005f;
+    margin-bottom: 15px;
+  }
+
+  p {
+    font-size: 1.1em;
+    color: #fff;
+    line-height: 1.5em;
+    margin: 8px 0;
+    font-style: italic; /* italic text */
+  }
+
+  button {
+    padding: 15px 35px;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 16px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(120%); opacity:1; }
+    100% { transform: translateY(-20%); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>A Special Letter for You 💌</h1>
+  <p>Dear Kuttu, 🌹</p>
+  <p>Roses are digital but my feelings are real 💖</p>
+  <p>Every moment with you</p>
+  <p>Feels so magical and true ✨</p>
+  <p>My heart smiles whenever I see you 😊❤️</p>
+  <p>You are my sunshine on cloudy days ☀️</p>
+  <p>I love your laugh, your smile,</p>
+  <p>And every little thing about you 💞</p>
+  <p>Happy Rose Day, my love! 🌹💖</p>
+  <button id="finishBtn">Finish 💌</button>
+</div>
+
+<script>
+  function createHearts(container, count) {
+    for(let i=0;i<count;i++){
+      let heart=document.createElement('div');
+      heart.innerHTML='❤️';
+      heart.className='heart';
+      heart.style.left=Math.random()*90+'%';
+      heart.style.top=Math.random()*90+'%';
+      heart.style.fontSize=(12+Math.random()*16)+'px';
+      heart.style.animationDelay=Math.random()*5+'s';
+      container.appendChild(heart);
+    }
+  }
+
+  createHearts(document.body, 15); // outside card
+  createHearts(document.querySelector('.card'), 12); // inside card
+
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    alert("Sending you lots of love, Kuttu! 💖"); 
+  });
+
+</script>
+
+</body>
+</html>

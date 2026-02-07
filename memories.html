@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Memories</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffc0cb, #ffe4e1);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Rectangular Pink Card */
+  .card {
+    width: 280px; /* slightly wider */
+    height: 600px; /* taller */
+    background-color: #ff91a4;
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 1;
+  }
+
+  h1 {
+    font-weight: bold;
+    font-size: 2.2em;
+    color: #d1005f;
+    margin-bottom: 15px;
+  }
+
+  /* Collage container with soft background */
+  .collage-container {
+    width: 90%;
+    height: 350px;
+    background-color: #ffb6c1; /* lighter pink behind photos */
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .collage-container img {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+
+  /* Bigger collage with nice overlapping */
+  .collage-container img:nth-child(1) { top: 20px; left: 30px; transform: rotate(-10deg); z-index:1; }
+  .collage-container img:nth-child(2) { top: 70px; left: 80px; transform: rotate(8deg); z-index:2; }
+  .collage-container img:nth-child(3) { top: 150px; left: 40px; transform: rotate(-5deg); z-index:3; }
+
+  button {
+    padding: 15px 35px;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+    z-index: 2;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 16px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(120%); opacity:1; }
+    100% { transform: translateY(-20%); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Our Beautiful Memories</h1>
+  <div class="collage-container">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+  </div>
+  <button id="nextBtn">Next</button>
+</div>
+
+<script>
+  function createHearts(container, count) {
+    for (let i=0;i<count;i++){
+      let heart=document.createElement('div');
+      heart.innerHTML='❤️';
+      heart.className='heart';
+      heart.style.left=Math.random()*90+'%';
+      heart.style.top=Math.random()*90+'%';
+      heart.style.fontSize=(12+Math.random()*16)+'px';
+      heart.style.animationDelay=Math.random()*5+'s';
+      container.appendChild(heart);
+    }
+  }
+
+  createHearts(document.body, 15); // outside card
+  createHearts(document.querySelector('.card'), 12); // inside card
+
+  document.getElementById('nextBtn').addEventListener('click', function(){
+    window.location.href='pickrose.html';
+  });
+
+</script>
+
+</body>
+</html>

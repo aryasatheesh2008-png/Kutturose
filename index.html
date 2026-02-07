@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day Surprise</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffc0cb, #ffe4e1);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Rectangular Pink Card */
+  .card {
+    width: 250px; /* narrow */
+    height: 550px; /* tall */
+    background-color: #ff91a4; /* darker pink inside */
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* center heading+paragraph vertically */
+    z-index: 1;
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* vertically center heading+paragraph */
+  }
+
+  h1 {
+    font-weight: bold;
+    font-size: 2.2em;
+    color: #d1005f;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.1em;
+    color: #900048;
+    margin-bottom: 0;
+  }
+
+  button {
+    padding: 15px 30px;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-top: 20px; /* some space from content */
+    position: relative;
+    z-index: 2; /* hearts stay behind button */
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 16px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(120%); opacity:1; }
+    100% { transform: translateY(-20%); opacity:0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="content">
+    <h1>Happy Rose Day 🌹🫶🏽</h1>
+    <p>A surprise gift is waiting for you🫣</p>
+  </div>
+  <button id="nextBtn">Open Surprise</button>
+</div>
+
+<script>
+  // Function to create random hearts
+  function createHearts(container, count) {
+    for (let i = 0; i < count; i++) {
+      let heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 90 + '%'; // random horizontal
+      heart.style.top = Math.random() * 90 + '%'; // random vertical
+      heart.style.fontSize = (12 + Math.random() * 16) + 'px'; // random size
+      heart.style.animationDelay = Math.random() * 5 + 's'; // random delay
+      container.appendChild(heart);
+    }
+  }
+
+  // Hearts in background
+  createHearts(document.body, 15); // outside card
+
+  // Hearts inside card
+  const card = document.querySelector('.card');
+  createHearts(card, 10);
+
+  // Button click
+  document.getElementById('nextBtn').addEventListener('click', function() {
+    window.location.href = 'memories.html';
+  });
+
+</script>
+
+</body>
+</html>
